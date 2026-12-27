@@ -49,7 +49,7 @@ const generateEmployeeId = () => {
 
 const registerFacultyController = async (req, res) => {
   try {
-    const { email, phone } = req.body;
+    const { email, phone, password } = req.body;
     const profile = req.file ? req.file.filename : `default_profile.jpg`;
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -58,6 +58,10 @@ const registerFacultyController = async (req, res) => {
 
     if (!/^\d{10}$/.test(phone)) {
       return ApiResponse.badRequest("Phone number must be 10 digits").send(res);
+    }
+
+    if (password && password.length < 8) {
+      return ApiResponse.badRequest("Password must be at least 8 characters long").send(res);
     }
 
     const existing = await facultyDetails.findOne({
@@ -73,9 +77,19 @@ const registerFacultyController = async (req, res) => {
 
     const user = await facultyDetails.create({
       ...req.body,
+      gender: req.body.gender || "other",
+      dob: req.body.dob || new Date("1995-01-01"),
+      designation: req.body.designation || "Faculty",
+      joiningDate: req.body.joiningDate || new Date(),
+      salary: req.body.salary ?? 0,
+      address: req.body.address || "Not provided",
+      city: req.body.city || "Not provided",
+      state: req.body.state || "Not provided",
+      pincode: req.body.pincode || "000000",
+      country: req.body.country || "India",
       employeeId,
       profile,
-      password: "faculty123",
+      password: password || "faculty123",
     });
 
     const sanitizedUser = await facultyDetails
@@ -264,6 +278,9 @@ const updateFacultyPasswordHandler = async (req, res) => {
       res
     );
   } catch (error) {
+    if (error.name === "TokenExpiredError" || error.name === "JsonWebTokenError") {
+      return ApiResponse.unauthorized("Token expired or invalid").send(res);
+    }
     console.error("Password Update Error: ", error);
     return ApiResponse.internalServerError().send(res);
   }

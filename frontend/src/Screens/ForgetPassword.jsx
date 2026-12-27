@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import toast, { Toaster } from "react-hot-toast";
+import { FiArrowLeft } from "react-icons/fi";
 import axiosWrapper from "../utils/AxiosWrapper";
 import CustomButton from "../components/CustomButton";
 
@@ -10,24 +11,6 @@ const USER_TYPES = {
   ADMIN: "Admin",
 };
 
-const UserTypeSelector = ({ selected, onSelect }) => (
-  <div className="flex justify-center gap-4 mb-8">
-    {Object.values(USER_TYPES).map((type) => (
-      <button
-        key={type}
-        onClick={() => onSelect(type)}
-        className={`px-5 py-2 text-sm font-medium rounded-full transition duration-200 ${
-          selected === type
-            ? "bg-blue-600 text-white shadow"
-            : "bg-gray-100 text-gray-800 hover:bg-gray-200"
-        }`}
-      >
-        {type}
-      </button>
-    ))}
-  </div>
-);
-
 const ForgetPassword = () => {
   const navigate = useNavigate();
   const userToken = localStorage.getItem("userToken");
@@ -35,8 +18,9 @@ const ForgetPassword = () => {
   const [email, setEmail] = useState("");
 
   useEffect(() => {
-    if (userToken) {
-      navigate(`/${localStorage.getItem("userType")}`);
+    const userType = localStorage.getItem("userType");
+    if (userToken && userType) {
+      navigate(`/${userType.toLowerCase()}`);
     }
   }, [userToken, navigate]);
 
@@ -49,14 +33,11 @@ const ForgetPassword = () => {
       return;
     }
     try {
-      const headers = {
-        "Content-Type": "application/json",
-      };
       const resp = await axiosWrapper.post(
         `/${selected.toLowerCase()}/forget-password`,
         { email },
         {
-          headers: headers,
+          headers: { "Content-Type": "application/json" },
         }
       );
 
@@ -77,39 +58,64 @@ const ForgetPassword = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-tr from-gray-100 via-white to-gray-100 flex items-center justify-center px-4">
-      <div className="w-full max-w-[40%] px-6 py-12">
-        <h1 className="text-4xl font-bold text-gray-800 text-center mb-6">
-          {selected} Forget Password
-        </h1>
-        <UserTypeSelector selected={selected} onSelect={setSelected} />
-        <form
-          className="w-full p-8 bg-white rounded-2xl shadow-xl border border-gray-200"
-          onSubmit={onSubmit}
+    <div className="min-h-screen bg-paper text-ink flex items-center justify-center px-4 py-12">
+      <div className="w-full max-w-md">
+        <Link
+          to="/"
+          className="inline-flex items-center gap-1.5 text-sm text-ink-secondary hover:text-ink mb-6"
         >
-          <div className="mb-6">
-            <label
-              className="block text-gray-800 text-sm font-medium mb-2"
-              htmlFor="email"
-            >
-              {selected} Email
-            </label>
-            <input
-              type="email"
-              id="email"
-              onChange={(e) => setEmail(e.target.value)}
-              value={email}
-              required
-              className="w-full px-4 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
+          <FiArrowLeft className="w-4 h-4" />
+          <span>Back to sign in</span>
+        </Link>
+
+        <div className="bg-card border border-[rgba(31,27,22,0.08)] rounded-2xl p-6 sm:p-8 shadow-[0_8px_24px_rgba(31,27,22,0.06)]">
+          <h1 className="text-xl font-medium tracking-[-0.01em] text-ink">
+            Reset password
+          </h1>
+          <p className="text-sm text-ink-muted mt-1 mb-6">
+            Choose your account type and enter your email
+          </p>
+
+          <div className="grid grid-cols-3 gap-1 p-1 bg-raised rounded-lg mb-6 border border-[rgba(31,27,22,0.06)]">
+            {Object.values(USER_TYPES).map((type) => (
+              <button
+                key={type}
+                type="button"
+                onClick={() => setSelected(type)}
+                className={`h-8 text-sm font-medium rounded-md transition-colors duration-150 ${
+                  selected === type
+                    ? "bg-card text-ink shadow-[0_1px_2px_rgba(31,27,22,0.06)]"
+                    : "text-ink-secondary hover:text-ink"
+                }`}
+              >
+                {type}
+              </button>
+            ))}
           </div>
-          <CustomButton
-            type="submit"
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-4 rounded-lg transition duration-200"
-          >
-            Send Reset Link
-          </CustomButton>
-        </form>
+
+          <form onSubmit={onSubmit} className="space-y-4">
+            <div>
+              <label
+                className="block text-ink-secondary text-sm font-medium mb-1.5"
+                htmlFor="email"
+              >
+                {selected} email
+              </label>
+              <input
+                type="email"
+                id="email"
+                onChange={(e) => setEmail(e.target.value)}
+                value={email}
+                required
+                placeholder="name@campus.edu"
+                className="w-full h-10 px-3 text-sm bg-paper border border-[rgba(31,27,22,0.12)] rounded-lg text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-cobalt focus:border-transparent"
+              />
+            </div>
+            <CustomButton type="submit" className="w-full h-10">
+              Send reset link
+            </CustomButton>
+          </form>
+        </div>
       </div>
       <Toaster position="bottom-center" />
     </div>

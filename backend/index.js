@@ -1,9 +1,13 @@
-const connectToMongo = require("./database/db");
+// Node 25+ removed buffer.SlowBuffer; shim it for jsonwebtoken's buffer-equal-constant-time dependency
+const buffer = require("buffer");
+if (!buffer.SlowBuffer) buffer.SlowBuffer = Buffer;
+
+const connectToMongo = require("./Database/db");
 const express = require("express");
 const app = express();
 const path = require("path");
 connectToMongo();
-const port = 4000 || process.env.PORT;
+const port = process.env.PORT || 4000;
 var cors = require("cors");
 
 app.use(

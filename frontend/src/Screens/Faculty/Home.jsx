@@ -1,6 +1,15 @@
 import React, { useEffect, useState } from "react";
-import Navbar from "../../components/Navbar";
 import { toast, Toaster } from "react-hot-toast";
+import {
+  FiHome,
+  FiClock,
+  FiFolder,
+  FiBell,
+  FiSearch,
+  FiAward,
+  FiCalendar,
+  FiCheckSquare,
+} from "react-icons/fi";
 import Notice from "../Notice";
 import { useDispatch } from "react-redux";
 import { setUserData } from "../../redux/actions";
@@ -12,20 +21,21 @@ import Profile from "./Profile";
 import Marks from "./AddMarks";
 import Exam from "../Exam";
 import MarkAttendance from "./MarkAttendance";
+import DashboardShell from "../../components/DashboardShell";
 
 const MENU_ITEMS = [
-  { id: "home", label: "Home", component: null },
-  { id: "timetable", label: "Timetable", component: Timetable },
-  { id: "material", label: "Material", component: Material },
-  { id: "notice", label: "Notice", component: Notice },
-  { id: "student info", label: "Student Info", component: StudentFinder },
-  { id: "marks", label: "Marks", component: Marks },
-  { id: "exam", label: "Exam", component: Exam },
-  { id: "attendance", label: "Attendance", component: MarkAttendance },
+  { id: "home", label: "Home", icon: FiHome, component: null },
+  { id: "timetable", label: "Timetable", icon: FiClock, component: Timetable },
+  { id: "material", label: "Materials", icon: FiFolder, component: Material },
+  { id: "notice", label: "Notices", icon: FiBell, component: Notice },
+  { id: "student info", label: "Student finder", icon: FiSearch, component: StudentFinder },
+  { id: "marks", label: "Marks", icon: FiAward, component: Marks },
+  { id: "exam", label: "Exams", icon: FiCalendar, component: Exam },
+  { id: "attendance", label: "Attendance", icon: FiCheckSquare, component: MarkAttendance },
 ];
 
 const Home = () => {
-  const [selectedMenu, setSelectedMenu] = useState("Home");
+  const [selectedMenu, setSelectedMenu] = useState("home");
   const [profileData, setProfileData] = useState(null);
   const dispatch = useDispatch();
   const userToken = localStorage.getItem("userToken");
@@ -49,24 +59,12 @@ const Home = () => {
     fetchUserDetails();
   }, [dispatch, userToken]);
 
-  const getMenuItemClass = (menuId) => {
-    const isSelected = selectedMenu.toLowerCase() === menuId.toLowerCase();
-    return `text-center px-6 py-3 cursor-pointer font-medium text-sm w-full rounded-md ${
-      isSelected
-        ? "bg-blue-500 text-white"
-        : "bg-blue-50 text-blue-700 hover:bg-blue-100"
-    }`;
-  };
-
   const renderContent = () => {
-    if (selectedMenu === "Home" && profileData) {
+    if (selectedMenu === "home" && profileData) {
       return <Profile profileData={profileData} />;
     }
 
-    const menuItem = MENU_ITEMS.find(
-      (item) => item.label.toLowerCase() === selectedMenu.toLowerCase()
-    );
-
+    const menuItem = MENU_ITEMS.find((item) => item.id === selectedMenu);
     if (menuItem && menuItem.component) {
       const Component = menuItem.component;
       return <Component />;
@@ -77,22 +75,13 @@ const Home = () => {
 
   return (
     <>
-      <Navbar />
-      <div className="max-w-7xl mx-auto">
-        <ul className="flex justify-evenly items-center gap-10 w-full mx-auto my-8">
-          {MENU_ITEMS.map((item) => (
-            <li
-              key={item.id}
-              className={getMenuItemClass(item.id)}
-              onClick={() => setSelectedMenu(item.label)}
-            >
-              {item.label}
-            </li>
-          ))}
-        </ul>
-
+      <DashboardShell
+        menuItems={MENU_ITEMS}
+        selectedId={selectedMenu}
+        onSelect={setSelectedMenu}
+      >
         {renderContent()}
-      </div>
+      </DashboardShell>
       <Toaster position="bottom-center" />
     </>
   );

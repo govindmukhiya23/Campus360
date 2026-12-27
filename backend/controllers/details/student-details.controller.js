@@ -61,7 +61,23 @@ const registerStudentController = async (req, res) => {
     const profile = req.file ? req.file.filename : `default_profile.jpg`;
 
     const enrollmentNo = Math.floor(100000 + Math.random() * 900000);
-    const email = `${enrollmentNo}@gmail.com`;
+    const email = req.body.email || `${enrollmentNo}@gmail.com`;
+    const password = req.body.password || "student123";
+
+    if (req.body.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return ApiResponse.badRequest("Invalid email format").send(res);
+    }
+
+    if (req.body.password && password.length < 8) {
+      return ApiResponse.badRequest("Password must be at least 8 characters long").send(res);
+    }
+
+    if (req.body.email) {
+      const existing = await studentDetails.findOne({ email });
+      if (existing) {
+        return ApiResponse.conflict("Student with this email already exists").send(res);
+      }
+    }
 
     // Clean up empty middleName
     const studentData = { ...req.body };
@@ -71,8 +87,15 @@ const registerStudentController = async (req, res) => {
 
     const user = await studentDetails.create({
       ...studentData,
+      gender: studentData.gender || "other",
+      dob: studentData.dob || new Date("2000-01-01"),
+      address: studentData.address || "Not provided",
+      city: studentData.city || "Not provided",
+      state: studentData.state || "Not provided",
+      pincode: studentData.pincode || "000000",
+      country: studentData.country || "India",
       profile,
-      password: "student123",
+      password,
       email,
       enrollmentNo,
     });
@@ -299,6 +322,9 @@ const updatePasswordHandler = async (req, res) => {
 
     return ApiResponse.success(null, "Password Updated!").send(res);
   } catch (error) {
+    if (error.name === "TokenExpiredError" || error.name === "JsonWebTokenError") {
+      return ApiResponse.unauthorized("Token expired or invalid").send(res);
+    }
     console.error("Update Password Error: ", error);
     return ApiResponse.internalServerError().send(res);
   }
@@ -393,6 +419,9 @@ const updateLoggedInPasswordController = async (req, res) => {
 
     return ApiResponse.success(null, "Password updated successfully").send(res);
   } catch (error) {
+    if (error.name === "TokenExpiredError" || error.name === "JsonWebTokenError") {
+      return ApiResponse.unauthorized("Token expired or invalid").send(res);
+    }
     console.error("Update Password Error: ", error);
     return ApiResponse.internalServerError().send(res);
   }

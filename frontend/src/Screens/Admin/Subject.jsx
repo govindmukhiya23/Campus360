@@ -101,7 +101,7 @@ const Subject = () => {
       };
       let response;
       if (isEditing) {
-        response = await axiosWrapper.patch(
+        response = await axiosWrapper.put(
           `/subject/${selectedSubjectId}`,
           data,
           {
@@ -123,7 +123,7 @@ const Subject = () => {
       }
     } catch (error) {
       toast.dismiss();
-      toast.error(error.response.data.message);
+      toast.error(error.response?.data?.message || "Operation failed");
     } finally {
       setDataLoading(false);
     }
@@ -184,7 +184,7 @@ const Subject = () => {
       }
     } catch (error) {
       toast.dismiss();
-      toast.error(error.response.data.message);
+      toast.error(error.response?.data?.message || "Operation failed");
     } finally {
       setDataLoading(false);
     }

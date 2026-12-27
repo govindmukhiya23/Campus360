@@ -1,5 +1,6 @@
 const adminDetails = require("./models/details/admin-details.model");
-const connectToMongo = require("./database/db");
+const Branch = require("./models/branch.model");
+const connectToMongo = require("./Database/db");
 const mongoose = require("mongoose");
 
 const seedData = async () => {
@@ -42,6 +43,18 @@ const seedData = async () => {
     };
 
     await adminDetails.create(adminDetail);
+
+    const defaultBranches = [
+      { branchId: "CSE", name: "Computer Science and Engineering" },
+      { branchId: "IT", name: "Information Technology" },
+      { branchId: "ECE", name: "Electronics and Communication Engineering" },
+      { branchId: "ME", name: "Mechanical Engineering" },
+      { branchId: "CE", name: "Civil Engineering" },
+    ];
+
+    for (const b of defaultBranches) {
+      await Branch.updateOne({ branchId: b.branchId }, { $setOnInsert: b }, { upsert: true });
+    }
 
     console.log("\n=== Admin Credentials ===");
     console.log("Employee ID:", employeeId);

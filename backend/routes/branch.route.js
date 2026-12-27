@@ -8,7 +8,7 @@ const {
   deleteBranchController,
 } = require("../controllers/branch.controller");
 
-router.get("/", auth, getBranchController);
+router.get("/", getBranchController);
 router.post("/", auth, addBranchController);
 router.patch("/:id", auth, updateBranchController);
 router.delete("/:id", auth, deleteBranchController);

@@ -8,17 +8,15 @@ const CustomButton = ({
   className = "",
   variant = "primary",
 }) => {
-  const getVariantClasses = () => {
-    switch (variant) {
-      case "primary":
-        return "bg-blue-500 text-white hover:bg-blue-600";
-      case "secondary":
-        return "bg-gray-500 text-white hover:bg-gray-600";
-      case "danger":
-        return "bg-red-500 text-white hover:bg-red-600";
-      default:
-        return "bg-blue-500 text-white hover:bg-blue-600";
-    }
+  const variantClasses = {
+    primary:
+      "bg-cobalt text-white hover:bg-cobalt-hover border border-transparent shadow-[0_1px_2px_rgba(31,27,22,0.08)]",
+    secondary:
+      "bg-raised text-ink hover:bg-[#e7dfd2] border border-[rgba(31,27,22,0.1)]",
+    danger:
+      "bg-[#dc2626] text-white hover:bg-[#b91c1c] border border-transparent shadow-[0_1px_2px_rgba(31,27,22,0.08)]",
+    ghost:
+      "bg-transparent text-ink-secondary hover:bg-raised hover:text-ink border border-transparent",
   };
 
   return (
@@ -27,13 +25,14 @@ const CustomButton = ({
       onClick={onClick}
       disabled={disabled}
       className={`
-        px-4 py-2 rounded-md
+        inline-flex items-center justify-center gap-2
+        h-9 px-4 rounded-lg
         font-medium text-sm
-        transition-all duration-300 ease-in-out
-        shadow-md hover:shadow-lg
-        transform hover:-translate-y-0.5
-        disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center
-        ${getVariantClasses()}
+        transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]
+        active:scale-[0.98]
+        focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 focus-visible:ring-offset-paper
+        disabled:opacity-50 disabled:cursor-not-allowed
+        ${variantClasses[variant] || variantClasses.primary}
         ${className}
       `}
     >

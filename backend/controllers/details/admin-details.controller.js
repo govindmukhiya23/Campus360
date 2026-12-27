@@ -55,7 +55,7 @@ const registerAdminController = async (req, res, next) => {
   try {
     const { email, phone } = req.body;
 
-    const profile = req.file.filename;
+    const profile = req.file ? req.file.filename : "default_profile.jpg";
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return ApiResponse.badRequest("Invalid email format").send(res);
@@ -204,7 +204,10 @@ const deleteDetailsController = async (req, res, next) => {
 
     return ApiResponse.success(null, "Deleted Successfully!").send(res);
   } catch (error) {
-    console.error("Delete Details Error: ", error);
+    if (error.name === "TokenExpiredError" || error.name === "JsonWebTokenError") {
+      return ApiResponse.unauthorized("Token expired or invalid").send(res);
+    }
+    console.error("Update Password Error: ", error);
     return ApiResponse.internalServerError().send(res);
   }
 };
@@ -246,7 +249,10 @@ const sendForgetPasswordEmail = async (req, res) => {
 
     return ApiResponse.success(null, "Reset Mail Send Successful").send(res);
   } catch (error) {
-    console.error("Delete Details Error: ", error);
+    if (error.name === "TokenExpiredError" || error.name === "JsonWebTokenError") {
+      return ApiResponse.unauthorized("Token expired or invalid").send(res);
+    }
+    console.error("Update Password Error: ", error);
     return ApiResponse.internalServerError().send(res);
   }
 };
@@ -291,7 +297,10 @@ const updatePasswordHandler = async (req, res) => {
 
     return ApiResponse.success(null, "Password Updated!").send(res);
   } catch (error) {
-    console.error("Delete Details Error: ", error);
+    if (error.name === "TokenExpiredError" || error.name === "JsonWebTokenError") {
+      return ApiResponse.unauthorized("Token expired or invalid").send(res);
+    }
+    console.error("Update Password Error: ", error);
     return ApiResponse.internalServerError().send(res);
   }
 };

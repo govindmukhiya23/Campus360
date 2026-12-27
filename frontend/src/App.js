@@ -8,6 +8,7 @@ import FacultyHome from "./Screens/Faculty/Home";
 import AdminHome from "./Screens/Admin/Home";
 import ForgetPassword from "./Screens/ForgetPassword";
 import UpdatePassword from "./Screens/UpdatePassword";
+import Register from "./Screens/Register";
 
 const App = () => {
   return (
@@ -17,6 +18,7 @@ const App = () => {
           <Routes>
             <Route path="/" element={<Login />} />
             <Route path="/forget-password" element={<ForgetPassword />} />
+            <Route path="/register" element={<Register />} />
             <Route
               path="/:type/update-password/:resetId"
               element={<UpdatePassword />}

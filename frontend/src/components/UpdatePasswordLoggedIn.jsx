@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { toast } from "react-hot-toast";
 import axiosWrapper from "../utils/AxiosWrapper";
-import { IoMdClose } from "react-icons/io";
+import { FiX } from "react-icons/fi";
 import CustomButton from "./CustomButton";
 
 const UpdatePasswordLoggedIn = ({ onClose }) => {
@@ -41,7 +41,7 @@ const UpdatePasswordLoggedIn = ({ onClose }) => {
       );
 
       if (response.data.success) {
-        toast.success("Password updated successfully");
+        toast.success("Password updated");
         setCurrentPassword("");
         setNewPassword("");
         setConfirmPassword("");
@@ -55,62 +55,74 @@ const UpdatePasswordLoggedIn = ({ onClose }) => {
     }
   };
 
+  const inputClass =
+    "w-full h-10 px-3 text-sm bg-paper border border-[rgba(31,27,22,0.12)] rounded-lg text-ink focus:outline-none focus:ring-2 focus:ring-cobalt focus:border-transparent";
+
   return (
-    <section className="w-full h-full flex justify-center items-center bg-black bg-opacity-50 fixed top-0 left-0 z-50">
-      <div className="max-w-md mx-auto mt-8 p-6 bg-white rounded-lg shadow-md w-[50%]">
-        <div className="flex justify-between items-center">
-          <h2 className="text-2xl font-semibold mb-6">Update Password</h2>
-          <CustomButton
+    <section
+      className="w-full h-full flex justify-center items-center bg-[#1f1b16]/40 backdrop-blur-[1px] fixed inset-0 z-50 p-4"
+      onClick={onClose}
+    >
+      <div
+        className="w-full max-w-md p-6 bg-card border border-[rgba(31,27,22,0.1)] rounded-xl shadow-[0_8px_24px_rgba(31,27,22,0.12)] animate-enter"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex justify-between items-center pb-4 mb-5 border-b border-[rgba(31,27,22,0.08)]">
+          <h2 className="text-lg font-medium text-ink">Update password</h2>
+          <button
+            type="button"
             onClick={onClose}
-            className="bg-red-500 p-2 rounded-full text-white"
+            aria-label="Close"
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-ink-muted hover:text-ink hover:bg-raised transition-colors duration-150"
           >
-            <IoMdClose className="text-2xl" />
-          </CustomButton>
+            <FiX className="w-4 h-4" />
+          </button>
         </div>
-        <form onSubmit={handlePasswordUpdate}>
-          <div className="mb-4">
-            <label className="block text-gray-700 text-sm font-bold mb-2">
-              Current Password
+        <form onSubmit={handlePasswordUpdate} className="space-y-4">
+          <div>
+            <label className="block text-ink-secondary text-sm font-medium mb-1.5">
+              Current password
             </label>
             <input
               type="password"
               value={currentPassword}
               onChange={(e) => setCurrentPassword(e.target.value)}
-              className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className={inputClass}
               required
             />
           </div>
-          <div className="mb-4">
-            <label className="block text-gray-700 text-sm font-bold mb-2">
-              New Password
+          <div>
+            <label className="block text-ink-secondary text-sm font-medium mb-1.5">
+              New password
             </label>
             <input
               type="password"
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
-              className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className={inputClass}
               required
             />
           </div>
-          <div className="mb-6">
-            <label className="block text-gray-700 text-sm font-bold mb-2">
-              Confirm New Password
+          <div>
+            <label className="block text-ink-secondary text-sm font-medium mb-1.5">
+              Confirm new password
             </label>
             <input
               type="password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className={inputClass}
               required
             />
           </div>
-          <button
-            type="submit"
-            disabled={isLoading}
-            className="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {isLoading ? "Updating..." : "Update Password"}
-          </button>
+          <div className="pt-2 flex justify-end gap-2">
+            <CustomButton variant="secondary" onClick={onClose}>
+              Cancel
+            </CustomButton>
+            <CustomButton type="submit" disabled={isLoading}>
+              {isLoading ? "Updating..." : "Update password"}
+            </CustomButton>
+          </div>
         </form>
       </div>
     </section>

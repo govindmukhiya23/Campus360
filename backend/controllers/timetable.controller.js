@@ -83,15 +83,14 @@ const updateTimetableController = async (req, res) => {
       return ApiResponse.badRequest("Timetable ID is required").send(res);
     }
 
-    const timetable = await Timetable.findByIdAndUpdate(
-      id,
-      {
-        semester,
-        branch,
-        link: req.file ? req.file.filename : undefined,
-      },
-      { new: true }
-    );
+    const updateData = {};
+    if (semester) updateData.semester = semester;
+    if (branch) updateData.branch = branch;
+    if (req.file) updateData.link = req.file.filename;
+
+    const timetable = await Timetable.findByIdAndUpdate(id, updateData, {
+      new: true,
+    });
 
     if (!timetable) {
       return ApiResponse.notFound("Timetable not found").send(res);

@@ -25,7 +25,7 @@ const UpdatePassword = () => {
       return;
     }
     if (!type) {
-      toast.error("Invalid Reset Password Link.");
+      toast.error("Invalid reset password link.");
       return;
     }
     setIsLoading(true);
@@ -52,22 +52,26 @@ const UpdatePassword = () => {
     }
   };
 
+  const inputClass =
+    "w-full h-10 px-3 text-sm bg-paper border border-[rgba(31,27,22,0.12)] rounded-lg text-ink focus:outline-none focus:ring-2 focus:ring-cobalt focus:border-transparent";
+
   return (
-    <div className="min-h-screen bg-gradient-to-tr from-gray-100 via-white to-gray-100 flex items-center justify-center px-4">
-      <div className="w-full max-w-2xl lg:w-1/2 px-6 py-12">
-        <h1 className="text-4xl font-bold text-gray-800 text-center mb-6">
-          Update Password
+    <div className="min-h-screen bg-paper text-ink flex items-center justify-center px-4 py-12">
+      <div className="w-full max-w-md bg-card border border-[rgba(31,27,22,0.08)] rounded-2xl p-6 sm:p-8 shadow-[0_8px_24px_rgba(31,27,22,0.06)]">
+        <h1 className="text-xl font-medium tracking-[-0.01em] text-ink">
+          Set new password
         </h1>
-        <form
-          className="w-full p-8 bg-white rounded-2xl shadow-xl border border-gray-200"
-          onSubmit={onSubmit}
-        >
-          <div className="mb-6">
+        <p className="text-sm text-ink-muted mt-1 mb-6">
+          Enter a new password for your account
+        </p>
+
+        <form onSubmit={onSubmit} className="space-y-4">
+          <div>
             <label
-              className="block text-gray-800 text-sm font-medium mb-2"
+              className="block text-ink-secondary text-sm font-medium mb-1.5"
               htmlFor="newPassword"
             >
-              New Password
+              New password
             </label>
             <input
               type="password"
@@ -75,16 +79,16 @@ const UpdatePassword = () => {
               onChange={(e) => setNewPassword(e.target.value)}
               value={newPassword}
               required
-              className="w-full px-4 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className={inputClass}
             />
           </div>
 
-          <div className="mb-6">
+          <div>
             <label
-              className="block text-gray-800 text-sm font-medium mb-2"
+              className="block text-ink-secondary text-sm font-medium mb-1.5"
               htmlFor="confirmPassword"
             >
-              Confirm Password
+              Confirm password
             </label>
             <input
               type="password"
@@ -92,17 +96,15 @@ const UpdatePassword = () => {
               onChange={(e) => setConfirmPassword(e.target.value)}
               value={confirmPassword}
               required
-              className="w-full px-4 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className={inputClass}
             />
           </div>
 
-          <CustomButton
-            type="submit"
-            disabled={isLoading}
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-4 rounded-lg transition duration-200"
-          >
-            {isLoading ? "Resetting..." : "Reset Password"}
-          </CustomButton>
+          <div className="pt-2">
+            <CustomButton type="submit" disabled={isLoading} className="w-full h-10">
+              {isLoading ? "Resetting..." : "Reset password"}
+            </CustomButton>
+          </div>
         </form>
       </div>
       <Toaster position="bottom-center" />

@@ -1,11 +1,13 @@
 import React from "react";
 import { FiLogOut } from "react-icons/fi";
 import { useLocation, useNavigate } from "react-router-dom";
-import { RxDashboard } from "react-icons/rx";
 import CustomButton from "./CustomButton";
+
 const Navbar = () => {
-  const router = useLocation();
+  const location = useLocation();
   const navigate = useNavigate();
+  const userType = localStorage.getItem("userType");
+  const roleLabel = location.state?.type || userType || "Portal";
 
   const logouthandler = () => {
     localStorage.removeItem("userToken");
@@ -14,31 +16,33 @@ const Navbar = () => {
   };
 
   return (
-    <div className="shadow-md px-6 py-4 mb-6 bg-white">
-      <div className="max-w-7xl flex justify-between items-center mx-auto">
-        <div className="flex items-center gap-4">
-          <p
-            className="font-bold text-2xl text-blue-600 cursor-pointer"
+    <header className="sticky top-0 z-30 h-14 bg-card border-b border-[rgba(31,27,22,0.08)] px-6">
+      <div className="max-w-[1440px] h-full flex justify-between items-center mx-auto">
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
             onClick={() => navigate("/")}
+            className="flex items-center gap-2.5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt rounded-md px-1"
           >
-            Campus360
-          </p>
-          <span className="text-gray-400">|</span>
-          <p className="font-semibold text-xl text-gray-700 flex items-center">
-            <span className="mr-2">
-              <RxDashboard />
+            <span className="w-6 h-6 rounded-md bg-cobalt text-white font-mono text-xs font-medium inline-flex items-center justify-center">
+              C
             </span>
-            {router.state && router.state.type} Dashboard
-          </p>
-        </div>
-        <CustomButton variant="danger" onClick={logouthandler}>
-          Logout
-          <span className="ml-2">
-            <FiLogOut />
+            <span className="font-semibold text-base tracking-[-0.01em] text-ink">
+              Campus360
+            </span>
+          </button>
+          <span className="text-ink-muted text-sm">/</span>
+          <span className="text-sm text-ink-secondary font-medium">
+            {roleLabel}
           </span>
+        </div>
+
+        <CustomButton variant="secondary" onClick={logouthandler}>
+          <FiLogOut className="w-4 h-4 text-ink-secondary" />
+          <span>Sign out</span>
         </CustomButton>
       </div>
-    </div>
+    </header>
   );
 };
 

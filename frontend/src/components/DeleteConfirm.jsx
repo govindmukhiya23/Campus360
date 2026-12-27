@@ -6,21 +6,21 @@ const DeleteConfirm = ({ isOpen, onClose, onConfirm, message }) => {
 
   return (
     <div
-      className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
+      className="fixed inset-0 bg-[#1f1b16]/40 backdrop-blur-[1px] flex items-center justify-center z-50 p-4"
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-lg p-8 max-w-sm w-full mx-4 transform transition-all duration-300 ease-in-out animate-fade-in"
+        className="bg-card border border-[rgba(31,27,22,0.1)] rounded-xl p-6 max-w-sm w-full shadow-[0_8px_24px_rgba(31,27,22,0.12)] animate-enter"
         onClick={(e) => e.stopPropagation()}
       >
-        <h3 className="text-lg font-medium mb-4">Confirm Delete</h3>
+        <h3 className="text-lg font-medium text-ink mb-2">Confirm deletion</h3>
 
-        <p className="text-gray-600 mb-6">
+        <p className="text-sm text-ink-secondary mb-6 leading-relaxed">
           {message ||
             "Are you sure you want to delete this item? This action cannot be undone."}
         </p>
 
-        <div className="flex justify-end gap-4">
+        <div className="flex justify-end gap-2">
           <CustomButton onClick={onClose} variant="secondary">
             Cancel
           </CustomButton>

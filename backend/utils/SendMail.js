@@ -11,7 +11,7 @@ const sendResetMail = async (email, resetToken, type) => {
     });
 
     const mailOptions = {
-      from: process.env.EMAIL,
+      from: process.env.NODEMAILER_EMAIL || process.env.EMAIL,
       to: email,
       subject: "Password Reset Request",
       html: `
