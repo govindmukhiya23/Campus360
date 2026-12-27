@@ -2,6 +2,7 @@ const express = require("express");
 const router = express.Router();
 const upload = require("../middlewares/multer.middleware");
 const auth = require("../middlewares/auth.middleware");
+const staffOnly = require("../middlewares/staff-only.middleware");
 const {
   getMaterialsController,
   addMaterialController,
@@ -10,8 +11,8 @@ const {
 } = require("../controllers/material.controller");
 
 router.get("/", auth, getMaterialsController);
-router.post("/", auth, upload.single("file"), addMaterialController);
-router.put("/:id", auth, upload.single("file"), updateMaterialController);
-router.delete("/:id", auth, deleteMaterialController);
+router.post("/", auth, staffOnly, upload.single("file"), addMaterialController);
+router.put("/:id", auth, staffOnly, upload.single("file"), updateMaterialController);
+router.delete("/:id", auth, staffOnly, deleteMaterialController);
 
 module.exports = router;

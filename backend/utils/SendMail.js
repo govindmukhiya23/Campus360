@@ -10,6 +10,12 @@ const sendResetMail = async (email, resetToken, type) => {
       },
     });
 
+    const frontendUrl =
+      process.env.FRONTEND_API_LINK ||
+      (process.env.VERCEL_URL
+        ? `https://${process.env.VERCEL_URL}`
+        : "http://localhost:3000");
+
     const mailOptions = {
       from: process.env.NODEMAILER_EMAIL || process.env.EMAIL,
       to: email,
@@ -17,7 +23,7 @@ const sendResetMail = async (email, resetToken, type) => {
       html: `
                 <h2>Password Reset</h2>
                 <p>You requested for a password reset. Click the link below to reset your password. This link is valid for 10 minutes.</p>
-                <a href="${process.env.FRONTEND_API_LINK}/${type}/update-password/${resetToken}" target="_blank">Reset Password</a>
+                <a href="${frontendUrl}/${type}/update-password/${resetToken}" target="_blank">Reset Password</a>
                 <p>If you did not request this, please ignore this email.</p>
             `,
     };

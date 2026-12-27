@@ -7,9 +7,10 @@ const {
 } = require("../controllers/subject.controller");
 const router = express.Router();
 const auth = require("../middlewares/auth.middleware");
+const adminOnly = require("../middlewares/admin-only.middleware");
 router.get("/", auth, getSubjectController);
-router.post("/", auth, addSubjectController);
-router.delete("/:id", auth, deleteSubjectController);
-router.put("/:id", auth, updateSubjectController);
+router.post("/", auth, adminOnly, addSubjectController);
+router.delete("/:id", auth, adminOnly, deleteSubjectController);
+router.put("/:id", auth, adminOnly, updateSubjectController);
 
 module.exports = router;

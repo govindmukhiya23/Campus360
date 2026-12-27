@@ -5,9 +5,9 @@ const getMarksController = async (req, res) => {
   try {
     const { studentId, semester, examId } = req.query;
 
-    const query = { student: studentId };
+    const query = { studentId };
     if (semester) {
-      query.semester = semester;
+      query.semester = Number(semester);
     }
 
     if (examId) {
@@ -15,9 +15,9 @@ const getMarksController = async (req, res) => {
     }
 
     const marks = await Marks.find(query)
-      .populate("branch", "name")
-      .populate("marks.subject", "name")
-      .populate("student", "firstName lastName enrollmentNo");
+      .populate("subjectId", "name code")
+      .populate("examId", "name examType totalMarks")
+      .populate("studentId", "firstName lastName enrollmentNo");
 
     if (!marks || marks.length === 0) {
       return res.status(200).json({
@@ -43,9 +43,9 @@ const getMarksController = async (req, res) => {
 
 const addMarksController = async (req, res) => {
   try {
-    const { studentId, semester, branch, marks } = req.body;
+    const { studentId, subjectId, examId, semester, marksObtained } = req.body;
 
-    if (!studentId || !semester || !branch || !marks || !Array.isArray(marks)) {
+    if (!studentId || !subjectId || !examId || !semester || marksObtained === undefined) {
       return res.status(400).json({
         success: false,
         message: "Invalid input data",
@@ -60,17 +60,18 @@ const addMarksController = async (req, res) => {
       });
     }
 
-    let existingMarks = await Marks.findOne({ student: studentId, semester });
+    let existingMarks = await Marks.findOne({ studentId, subjectId, examId, semester });
 
     if (existingMarks) {
-      existingMarks.marks = marks;
+      existingMarks.marksObtained = marksObtained;
       await existingMarks.save();
     } else {
       existingMarks = await Marks.create({
-        student: studentId,
+        studentId,
+        subjectId,
+        examId,
         semester,
-        branch,
-        marks,
+        marksObtained,
       });
     }
 

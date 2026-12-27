@@ -52,7 +52,7 @@ const ProfileView = ({ profileData, subtitle, idLabel, idValue, extraFields = []
       <div className="bg-card border border-[rgba(31,27,22,0.08)] rounded-xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
         <div className="flex items-center gap-5">
           <img
-            src={`${process.env.REACT_APP_MEDIA_LINK}/${profileData.profile}`}
+            src={`${process.env.REACT_APP_MEDIA_LINK || "/media"}/${profileData.profile}`}
             alt={fullName}
             className="w-20 h-20 rounded-xl object-cover border border-[rgba(31,27,22,0.1)] bg-raised shrink-0"
           />

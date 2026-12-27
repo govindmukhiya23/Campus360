@@ -344,10 +344,11 @@ const searchStudentsController = async (req, res) => {
     }
 
     if (name) {
+      const safeName = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       query.$or = [
-        { firstName: { $regex: name, $options: "i" } },
-        { middleName: { $regex: name, $options: "i" } },
-        { lastName: { $regex: name, $options: "i" } },
+        { firstName: { $regex: safeName, $options: "i" } },
+        { middleName: { $regex: safeName, $options: "i" } },
+        { lastName: { $regex: safeName, $options: "i" } },
       ];
     }
 

@@ -12,16 +12,24 @@ var cors = require("cors");
 
 app.use(
   cors({
-    origin: process.env.FRONTEND_API_LINK,
+    origin: process.env.FRONTEND_API_LINK || true,
   })
 );
 
 app.use(express.json()); //to convert request data to json
 
+app.use(async (req, res, next) => {
+  await connectToMongo();
+  next();
+});
+
 app.get("/", (req, res) => {
   res.send("Hello 👋 I am Working Fine 🚀");
 });
 
+if (process.env.VERCEL) {
+  app.use("/media", express.static("/tmp/media"));
+}
 app.use("/media", express.static(path.join(__dirname, "media")));
 
 app.use("/api/admin", require("./routes/details/admin-details.route"));
@@ -39,6 +47,10 @@ app.use("/api/attendance", require("./routes/attendance.route"));
 app.use("/api/feedback", require("./routes/feedback.route"));
 app.use("/api/feedback-form", require("./routes/feedback-form.route"));
 
-app.listen(port, () => {
-  console.log(`Server Listening On http://localhost:${port}`);
-});
+if (require.main === module) {
+  app.listen(port, () => {
+    console.log(`Server Listening On http://localhost:${port}`);
+  });
+}
+
+module.exports = app;
